@@ -117,6 +117,25 @@ python zabal.py full --input "Daily reflection" --quote "Badass quote" --link "h
 **Full Command:**
 - Combines all options from newsletter and social commands
 
+## Draft Linter
+
+`templates/five_block.md` is the edition layout (Headline, Opener, Main story,
+What's next, Links). `src/draft_linter.py` checks a draft against it. It uses
+the standard library only.
+
+```bash
+python3 -m src.draft_linter path/to/draft.md
+python3 -m src.draft_linter path/to/draft.md --no-network   # skips link fetches
+```
+
+Exit codes: 0 clean, 1 findings, 2 could not run (missing or empty file). Each
+finding prints a line number, a rule and the text. The rules check the five
+headings in order, retired `zabal.art` links, every http(s) link (must return
+2xx or 3xx), open `LINK NEEDED` markers, banned words, number words for ten and
+up, and en or em dashes.
+
+Tests: `python3 -m unittest discover -s tests -v`
+
 ## Output Structure
 
 Generated content is automatically saved to:
